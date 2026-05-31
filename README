@@ -1,0 +1,21 @@
+binary_search_route - pentru un IP dat, realizeaza cautarea binara pentru a gasi cea mai buna ruta
+                    - returneaza pointerul catre intrarea de tabela gasita 
+icmp_error - gestioneaza erori prin trimiterea de mesaje ICMP Error în caz de TTL expirat sau ruta inexistenta
+
+in main() - se aloca memorie pentru tabela de rutare si se citeste dintr-un fisier specificat dat de argv[1], folosind
+            functia read_rtable si o sortam dupa prefix si apoi dupa masca, folosind qsort si functia compare
+          - se aloca memorie pentru tabela de arp statica si se citeste din fisierul arp_table.txt
+          -  validez checksum-ul IP ului
+          - verific ttl: daca este mai mic sau egal cu 1, atunci trimit un mesaj de tip ICMP Error - ICMP Time Excedeed, 
+            altfel, decrementez ttl ul  si recalculez checksum ul IP ului
+          - daca routerul este destinatia, trimit un mesaj de tip ICMP Echo reply (type 0, code 0)
+          - cautam cea mai buna ruta, folosind binary_search_route, iar, in cazul in care nu o gasim, 
+            se va trimite un mesaj de tip ICMP Host Unreachable (type 3, code 0)
+          - cautam MAC ul pentru IP ul next hop din tabela de arp (daca nu l gasim, ignoram pachetul)
+          - schimbam sursa cu MAC ul routerului, apoi setam destinatia cu MAC ul next hop ului
+          - se trimite pachetul pe interfata indicata de ruta gasita 
+
+    Astfel, au fost rezolvate urmatoarele subcerinte: forward, forward_no_arp, ttl, checksum, wrong_checksum,
+  forward urile intre host uri, router_icmp, icmp_timeout, host_unreachable si trimiterea a mai multor pachete
+  intre host uri conectate la acelasi router (forward10packets), respectiv intre host uri ce necesita trecerea
+  prin cele 2 routere (forward10across).    
